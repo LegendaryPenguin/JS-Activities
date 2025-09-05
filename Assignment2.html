@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EECS 468 Assignment 2</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .exercise {
+            margin-bottom: 30px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+        .output {
+            font-family: monospace;
+            white-space: pre; /* keep spaces and newlines exactly as we set them */
+            background-color: #eee;
+            padding: 10px;
+            border-radius: 4px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- simple page wrapper -->
+    <div class="container">
+        <h1>EECS 468 Assignment 2</h1>
+        <p>This file contains solutions for Assignment 2 exercises.</p>
+        
+        <!-- Exercise 2.1: Looping a Triangle -->
+        <div class="exercise" id="ex1">
+            <h2>Exercise 2.1: Looping a Triangle</h2>
+            <div class="output" id="triangleOutput"></div>
+        </div>
+        
+        <!-- Exercise 2.2: FizzBuzz -->
+        <div class="exercise" id="ex2">
+            <h2>Exercise 2.2: FizzBuzz</h2>
+            <div class="output" id="fizzbuzzOutput"></div>
+        </div>
+        
+        <!-- Exercise 2.3: n-by-n Grid -->
+        <div class="exercise" id="ex3">
+            <h2>Exercise 2.3: n-by-n Grid</h2>
+            <div class="output" id="gridOutput"></div>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // EECS 468 Assignment 2
+        // Programming Paradigms
+        // 
+        // This program implements three exercises from Chapter 2 of Eloquent JavaScript:
+        // 1. Looping a triangle
+        // 2. FizzBuzz with custom rules
+        // 3. n-by-n grid generator
+        //
+        // Inputs: None (all exercises generate their own data)
+        // Outputs: Display of exercise results in the HTML document
+        //
+        // Author: Nischay Rawal
+        // Creation Date: 09-05-2025
+        // Last Modified: 09-05-2025
+        // Assistance: None
+        // Collaborators: None
+        // =========================================================================
+
+        // Exercise 2.1: Looping a Triangle
+        // This function creates a triangle pattern with increasing number of 'x' characters
+        function loopingTriangle() {
+            // Initialize output string
+            let output = "";
+            
+            // Loop from 1 to 10 (inclusive)
+            for (let i = 1; i <= 10; i++) {
+                // Add x characters repeated i times
+                output += "x".repeat(i);
+                
+                // Add a newline after each row except the last one
+                if (i < 10) {
+                    output += "\n";
+                }
+            }
+            
+            // Return the completed triangle
+            return output;
+        }
+
+        // Exercise 2.2: FizzBuzz with custom rules
+        // This function implements a modified FizzBuzz that checks divisibility by 4 and 7
+        function fizzBuzz() {
+            // Initialize output string
+            let output = "";
+            
+            // Loop through numbers 1 to 100
+            for (let i = 1; i <= 100; i++) {
+                // Check if divisible by both 4 and 7
+                if (i % 4 === 0 && i % 7 === 0) {
+                    output += "Divisible by both 4 and 7";
+                } 
+                // Check if divisible by 4 only
+                else if (i % 4 === 0) {
+                    output += "Divisible by 4";
+                } 
+                // Check if divisible by 7 only (but not 4)
+                else if (i % 7 === 0) {
+                    output += "Divisible by 7, but not 4";
+                } 
+                // If not divisible by either, output the number
+                else {
+                    output += i;
+                }
+                
+                // Add a comma and space after each entry except the last one
+                if (i < 100) {
+                    output += ", ";
+                }
+                
+                // Add a newline after every 10 numbers for better readability
+                if (i % 10 === 0) {
+                    output += "\n";
+                }
+            }
+            
+            // Return the completed FizzBuzz output
+            return output;
+        }
+
+        // Exercise 2.3: n-by-n Grid
+        // This function creates a grid of specified size with alternating spaces and asterisks
+        function createGrid(size) {
+            // Initialize output string
+            let output = "";
+            
+            // Loop through each row
+            for (let row = 0; row < size; row++) {
+                // Loop through each column in the current row
+                for (let col = 0; col < size; col++) {
+                    // Determine if the position should have space or asterisk
+                    // The pattern alternates based on the sum of row and column index
+                    if ((row + col) % 2 === 0) {
+                        output += " "; // Add a  space here at the end of output
+                    } else {
+                        output += "*"; // Add asterisk here at the end of output
+                    }
+
+                }
+                
+                // Add a newline after each row except the last one
+                if (row < size - 1) {
+                    output += "\n";
+                }
+            }
+            
+            // Return the completed grid
+            return output;
+        }
+
+        // Display the outputs in the HTML document when the page loads
+        window.onload = function() {
+            // Display Exercise 2.1 output
+            // make 10 calls to output and append each line one by one
+            const triEl = document.getElementById("triangleOutput");
+            const triLines = loopingTriangle().split("\n"); // keep my function but output line by line
+            for (let i = 0; i < triLines.length; i++) {
+                triEl.textContent += triLines[i] + (i < triLines.length - 1 ? "\n" : "");
+            }
+            
+            // Display Exercise 2.2 output
+            document.getElementById("fizzbuzzOutput").textContent = fizzBuzz();
+            
+            // Display Exercise 2.3 outputs for sizes 8 and 14
+            // define binding name "size" as requested and reuse it
+            let gridOutput = "";
+            let size = 8; // binding name "size"
+            gridOutput += "size = " + size + "\n";
+            gridOutput += createGrid(size);
+            gridOutput += "\n\n";
+            size = 14; // update the same binding
+            gridOutput += "size = " + size + "\n";
+            gridOutput += createGrid(size);
+            
+            // This uses textContent so the plain spaces render
+            document.getElementById("gridOutput").textContent = gridOutput;
+        };
+    </script>
+</body>
+</html>
